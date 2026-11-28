@@ -32,8 +32,8 @@ const IMAGES = Object.fromEntries(
 /* EDIT THESE: client's own contact details */
 const CONTACT = {
   email: "info@shrishyamexim.com",
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000", // country code + number, no "+"
+  phone: "+91 70203 20699",
+  whatsapp: "917020320699", // country code + number, no "+"
 };
 
 /* Product brand (LEEMA) is owned and supplied by the company (COMPANY.name) */
