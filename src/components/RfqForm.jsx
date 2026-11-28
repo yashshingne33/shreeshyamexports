@@ -150,7 +150,7 @@ export default function RfqForm({ prefill, sourcePage = "request-a-quote" }) {
         <Field id="name" label="Full name" required error={errors.name}><input id="name" autoComplete="name" maxLength={100} value={f.name} onChange={(e) => set("name", e.target.value)} className={`${input} ${errors.name ? bad : ""}`} {...err("name")} /></Field>
         <Field id="company" label="Company" required error={errors.company}><input id="company" autoComplete="organization" maxLength={150} value={f.company} onChange={(e) => set("company", e.target.value)} className={`${input} ${errors.company ? bad : ""}`} {...err("company")} /></Field>
         <Field id="email" label="Email" required error={errors.email}><input id="email" type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} className={`${input} ${errors.email ? bad : ""}`} {...err("email")} /></Field>
-        <Field id="phone" label="Phone or WhatsApp (optional)"><input id="phone" type="tel" autoComplete="tel" placeholder="+971 …" value={f.phone} onChange={(e) => set("phone", e.target.value)} className={input} /></Field>
+        <Field id="phone" label="Phone or WhatsApp (optional)"><input id="phone" type="tel" autoComplete="tel" placeholder="+91 …" value={f.phone} onChange={(e) => set("phone", e.target.value)} className={input} /></Field>
         <div className="sm:col-span-2">
           <Field id="country" label="Destination country" required error={errors.country}>
             <input id="country" list="countries" autoComplete="country-name" value={f.country} onChange={(e) => set("country", e.target.value)} className={`${input} ${errors.country ? bad : ""}`} {...err("country")} />
