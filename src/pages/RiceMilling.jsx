@@ -158,6 +158,28 @@ const STAGES = [
     head: ["Model", "Weighing range", "Packing speed", "Dimension (mm)"],
     rows: [["DCS50A", "5–50 kg", "Up to 300 bags/h", "3076×953×2690"], ["DCS25S", "5–50 kg", "Up to 600 bags/h", "3076×953×2690"]],
   },
+    {
+    id: "parboiled-king", name: "Parboiled King", model: "Parboiling Unit",
+    role: "Dedicated parboiling unit for uniform, high-quality parboiled rice.", /* PLACEHOLDER: replace with client details */
+    points: [
+      "Uniform parboiling for consistent grain quality",
+      "Reduces breakage and improves head rice yield",
+      "Firm, non-sticky grains after cooking",
+      "Simple operation with low labour requirement",
+    ],
+    facts: [["Process", "Soak · steam · dry"], ["Operation", "Low labour"], ["Tanks", "Stainless steel, to order"], ["Capacity", "To be confirmed"]],
+  },
+  {
+    id: "steam-king", name: "Steam King", model: "Soak · Boil · Dry",
+    role: "Steam King by LEEMA handles soaking, boiling and drying in one integrated system.", /* PLACEHOLDER: replace with client details */
+    points: [
+      "One system for soaking, boiling and drying",
+      "Even steam distribution for consistent results",
+      "Efficient fuel and energy use",
+      "Built for continuous, reliable daily operation",
+    ],
+    facts: [["Soaking", "Integrated"], ["Boiling", "Steam based"], ["Drying", "Integrated"], ["Capacity", "To be confirmed"]],
+  },
 ];
 
 const EXTRA = {
@@ -206,8 +228,19 @@ const STEPS = [
   ["Install and train", "Commissioning, operator training and ongoing support."],
 ];
 const HERO_POINTS = ["2-year warranty", "Round-the-clock support", "Finance options"];
-const NAV = [["#line", "Process"], ["#range", "Machines"], ["#why", "Why LEEMA"], ["#sites", "Installations"]];
-const SITES = ["rubber-roller-new", "site-1", "site-3", "site-7", "site-8", "site-6", "site-4", "site-2", "site-5"];
+// const NAV = [["#line", "Process"], ["#range", "Machines"], ["#why", "Why LEEMA"], ["#sites", "Installations"]];
+const NAV = [["#line", "Process"], ["#range", "Machines"], ["#taiho", "TAIHO"], ["#why", "Why LEEMA"], ["#sites", "Installations"]];
+const TAIHO = {
+  points: [
+    ["AI image capture", "Smarter accept / reject decisions on every grain."],
+    ["Touch-screen control", "Clear on-screen operation and settings."],
+    ["Stainless-steel ejector chutes", "Multi-channel build for clean separation of rejects."],
+    ["Dealer-backed supply", "Enquiries, quotations and after-sales handled locally."],
+  ],
+};
+
+const SITES = ["rubber-roller-new", "site-1", "site-3", "site-7", "site-8", "site-6", "site-4", "site-2", "site-5", "site-9"];
+
 
 const WRAP = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00A99D]";
@@ -308,7 +341,7 @@ function LogoMark({ size = "h-10 w-10", onDark = false }) {
 }
 
 export default function RiceMilling() {
-  const [active, setActive] = useState(STAGES[3].id);
+  const [active, setActive] = useState("milling-system");
   const [shot, setShot] = useState(0);
   const [menu, setMenu] = useState(false);
   const panelRef = useRef(null);
@@ -319,6 +352,7 @@ export default function RiceMilling() {
   const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${BRAND.name} rice milling machinery enquiry`)}`;
   const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Hello ${COMPANY.name}, I would like a quotation for ${BRAND.name}: ${stage.name}`)}`;
   const waGeneral = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Hello ${COMPANY.name}, I am interested in ${BRAND.name} rice mill machines.`)}`;
+  const waTaiho = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Hello ${COMPANY.name}, I would like a quotation for a TAIHO colour sorter.`)}`;
 
   useEffect(() => {
     const m = document.createElement("meta");
@@ -511,8 +545,8 @@ export default function RiceMilling() {
       {/* Process line: every card has the same image box, the same text block, the same height */}
       <section id="line" className="relative scroll-mt-20 bg-[#F1F6F5] py-14 sm:py-24" style={STRIPES} aria-labelledby="line-title">
         <div className={WRAP}>
-          <div id="line-title"><Heading eyebrow="The production line" title="Ten machines, one continuous process" sub="Follow the grain from raw paddy to a sealed, graded bag. Select any stage to see the machine and its data." /></div>
-          <ol className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+          <div id="line-title"><Heading eyebrow="The production line" title="Twelve machines, one continuous process" sub="Follow the grain from raw paddy to a sealed, graded bag. Select any stage to see the machine and its data." /></div>
+          <ol className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
             {STAGES.map((s, i) => (
               <li key={s.id} className="flex">
                 <button type="button" onClick={() => choose(s.id, true)} aria-label={`${s.name}, stage ${i + 1}`} className={`group flex w-full flex-col overflow-hidden rounded-2xl border-2 bg-white text-left shadow-sm transition-all hover:-translate-y-1 hover:border-[#00A99D] hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${FOCUS} ${active === s.id ? "border-[#00A99D] shadow-lg" : "border-transparent"}`}>
@@ -564,7 +598,7 @@ export default function RiceMilling() {
         <div className={WRAP}>
           <div id="range-title"><Heading eyebrow="Machines & specifications" title="Technical data for every stage" /></div>
           <div className="mt-10 grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
-            <div role="tablist" aria-label="Machines" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible">
+            <div role="tablist" aria-label="Machines" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] lg:flex-col lg:self-start lg:overflow-y-auto lg:overflow-x-hidden lg:p-1">
               {STAGES.map((s, i) => (
                 <button key={s.id} role="tab" id={`tab-${s.id}`} aria-selected={active === s.id} aria-controls="rm-panel" onClick={() => choose(s.id)}
                   className={`flex shrink-0 items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors motion-reduce:transition-none lg:w-full ${FOCUS} ${active === s.id ? "border-[#07312E] bg-[#07312E] text-white" : "border-transparent bg-white hover:border-[#00A99D]"}`}>
@@ -652,6 +686,53 @@ export default function RiceMilling() {
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TAIHO authorized dealer */}
+      <section id="taiho" className="relative isolate scroll-mt-20 overflow-hidden bg-white py-14 sm:py-24" style={STRIPES} aria-labelledby="taiho-title">
+        <div className="pointer-events-none absolute -bottom-28 -right-28 -z-10 h-72 w-72 rounded-full bg-[#00A99D]/10" aria-hidden="true" />
+        <div className={`${WRAP} grid items-center gap-12 lg:grid-cols-12 lg:gap-14`}>
+          <div className="lg:col-span-5">
+            <div id="taiho-title">
+              <Heading eyebrow="Authorized dealer" title="TAIHO colour sorters" sub={`${COMPANY.name} is the authorized dealer for TAIHO (泰禾), China's No. 1 colour sorter brand.`} />
+            </div>
+            <Reveal>
+              <ul className="mt-7 space-y-3">
+                {TAIHO.points.map(([t, d]) => (
+                  <li key={t} className="flex gap-3 rounded-2xl border border-[#D5E3E0] bg-[#F1F6F5] p-4 transition-all hover:-translate-y-0.5 hover:border-[#00A99D] hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#007F76]" />
+                    <span><span className="block font-bold">{t}</span><span className="mt-0.5 block text-sm leading-relaxed text-[#4A5C5B]">{d}</span></span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a href={waTaiho} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}><WhatsApp className="h-5 w-5" />Ask about TAIHO</a>
+                <a href="#enquire" className={BTN_OUTLINE}>Request a quote</a>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-7">
+            <Reveal>
+              <div className={`rounded-3xl p-[3px] shadow-2xl shadow-[#07312E]/25 ${BAR}`}>
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[1.35rem] bg-[#E2EDEB]">
+                  <Img id="taiho-sorter" name="TAIHO colour sorter" cover />
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E2EDEB] shadow-md">
+                  <Img id="taiho-sorter-2" name="TAIHO colour sorter, side view" cover />
+                </div>
+                <div className="relative isolate flex aspect-[4/3] flex-col justify-center overflow-hidden rounded-2xl bg-[#07312E] p-3 text-white sm:p-6" style={STRIPES_DARK}>
+                  <span className="pointer-events-none absolute -right-8 -top-8 -z-10 h-28 w-28 rounded-full bg-[#00A99D]/90" aria-hidden="true" />
+                  <p className="text-2xl font-black text-[#4FD8CB] sm:text-5xl">No. 01</p>
+                  <p className="mt-1 text-xs font-semibold leading-snug text-white/75 sm:text-sm">colour sorter brand in China</p>
+                  <p className="mt-2 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-white/60 sm:text-xs">TAIHO 泰禾 · Authorized dealer</p>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
